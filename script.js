@@ -145,6 +145,19 @@ const CONFIG = {
   });
   btnMusik.addEventListener("click", () => setMusik(!bermain));
 
+    // --- Jeda musik otomatis saat halaman ditinggalkan, lanjut saat kembali ---
+  let lanjut = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      lanjut = bermain;
+      if (bermain) setMusik(false);
+    } else if (lanjut) {
+      setMusik(true);
+      lanjut = false;
+    }
+  });
+  window.addEventListener("pagehide", () => setMusik(false));
+
   // --- Animasi saat di-scroll: bagian mempelai (foto & teks berlawanan arah) dan teks lain ---
   function mulaiReveal() {
     const io = new IntersectionObserver((entries) => {
